@@ -1,0 +1,107 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f3ee;
+  color: #1b2a3a;
+
+  /* Hoofd-grid van de pagina: MOBIEL (mobile first) */
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "header"
+    "nav"
+    "hero"
+    "categories"
+    "products"
+    "footer";
+}
+
+/* Grid areas koppelen aan de elementen */
+header  { grid-area: header; }
+nav     { grid-area: nav; }
+.hero   { grid-area: hero; }
+aside   { grid-area: categories; }
+main    { grid-area: products; }
+footer  { grid-area: footer; }
+
+/* Tijdelijke kleuren, zodat je de blokjes ziet */
+header, nav, .hero, aside, main, footer, article {
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+header { background: #dbe7f1; }
+nav    { background: #e7ecf0; }
+.hero  { background: #fbe5e0; }
+aside  { background: #e7ecf0; }
+main   { background: #ffffff; }
+footer { background: #1b3550; color: #fff; }
+
+h1, h2, h3, p { margin: 0; }
+
+/* Tweede grid: de productkaarten in <main> */
+.products {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;      /* mobiel: 1 kolom */
+  margin-top: 12px;
+}
+
+article:nth-child(3n + 1) { background: #dbe7f1; }
+article:nth-child(3n + 2) { background: #e7ecf0; }
+article:nth-child(3n)     { background: #fbe5e0; }
+
+article {
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* TABLET: vanaf 600px */
+@media (min-width: 600px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "nav"
+      "hero"
+      "categories"
+      "products"
+      "footer";
+  }
+
+  .products {
+    grid-template-columns: repeat(2, 1fr);   /* tablet: 2 kolommen */
+  }
+}
+
+/* DESKTOP: vanaf 992px */
+@media (min-width: 992px) {
+  body {
+    grid-template-columns: 220px 1fr;
+    grid-template-areas:
+      "header     header"
+      "nav        nav"
+      "hero       hero"
+      "categories products"
+      "footer     footer";
+  }
+
+  .products {
+    grid-template-columns: repeat(3, 1fr);   /* desktop: 3 kolommen */
+  }
+
+  aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
